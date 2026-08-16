@@ -31,12 +31,15 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/files.cmake)
 # Add sources to executable/library
 target_sources(${PROJECT_NAME} PRIVATE
   # User defined sources
+  ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/hardware/Src/GPIO.c/
+  ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/hardware/Src/UART.c/
 )
 
 # Add include directories
 target_include_directories(${PROJECT_NAME} PRIVATE
   # User defined include directories
   ${CMAKE_CURRENT_SOURCE_DIR}/packs/CMSIS/Include/
+  ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/Inc/
 )
 
 # Compiler options
