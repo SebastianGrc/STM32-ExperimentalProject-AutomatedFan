@@ -24,7 +24,7 @@ struct UART_handle {
 /****UART Management Functions****/
 
 //Sets memory address and the pins; Must be called first
-void UART_configure(struct UART_handle* me, USART_TypeDef* location);
+void UART_configure(USART_TypeDef* UARTx, struct UART_Data* uData);
 
 //Sets UART default values and disables UART(off) //Called after configure
 void UART_initialize(struct UART_handle* me);
@@ -40,6 +40,7 @@ void UART_enable(struct UART_handle* me);
 
 
 /****UART Control Functions****/
+void UART_write(USART_TypeDef* UARTx, char* data, uint8_t length);
 //printf() ???
 
 #endif /* UART_H_ */

@@ -19,8 +19,21 @@
 #include <stdint.h>
 #include "stm32f030x8.h"
 
+#include "GPIO.h"
+
+//extern void GPIO_Init(struct GPIO_handler* hGPIO);
+//extern void GPIO_WriteOutput(GPIO_TypeDef* GPIOx, uint8_t pin, uint8_t value);
+
 int main(void)
 {
+    //LED PA5
+    struct GPIO_Config  led_config = {5, OUTPUT, PUSH_PULL, LOW_SPEED, NONE, 0};
+    struct GPIO_handler LED ={.GPIOx=GPIOA, .GPIO_Config=&led_config};
+
+
+    GPIO_Init(&LED);
+    GPIO_WriteOutput(GPIOA, 5, 1);
+
     /* Loop forever */
 	for(;;);
 }

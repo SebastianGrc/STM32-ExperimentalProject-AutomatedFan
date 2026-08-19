@@ -7,36 +7,44 @@
 #include <stm32f030x8.h>
 #include <stdint.h>
 #include "UART.h"
+#include "UARTData.h"
 
 /******Under the assumption that UART is ONLY bi-directional?******/
 /******NOT one-way or Half-way communication?******/
 
 
-void marshal(struct UART_handle* me, struct UART_Data* uData) {
+static void marshal(USART_TypeDef* UARTx, struct UART_Data* uData) {
 	//Reset values?
+	//...
 
 	//Turn off USART enable //WARNING Status flags are cleared
 	//but USART configuration is kept.
-	me->UARTx->CR1 &= ~USART_CR1_UE;
+	UARTx->CR1 &= ~USART_CR1_UE;
+
+	if(uData->overSampling == UART_OVERSAMPLING_8) {
+		UARTx->CR1 |= USART_CR1_OVER8;
+	}else {
+		UARTx->CR1 &= ~USART_CR1_OVER8;
+	}
 
 	if(uData->wordLenth == UART_DATA_BITS_8) {
-		me->UARTx->CR1 &= ~USART_CR1_M;
+		UARTx->CR1 &= ~USART_CR1_M;
 	}else if(uData->wordLenth == UART_DATA_BITS_9) {
-		me->UARTx->CR1 |= USART_CR1_M;
+		UARTx->CR1 |= USART_CR1_M;
 	}
 
 	//BAUD Rate Calculations
 
 	if(uData->stopBits == UART_1_STOP_BITS) {
-		me->UARTx->CR2 &= ~USART_CR2_STOP;
+		UARTx->CR2 &= ~USART_CR2_STOP;
 	}else if(uData->stopBits == UART_2_STOP_BITS) {
-		me->UARTx->CR2 |= USART_CR2_STOP_1;
+		UARTx->CR2 |= USART_CR2_STOP_1;
 	}
-
-	me->UARTx->CR1 |= USART_CR1_UE;
+	
+	UARTx->CR1 |= USART_CR1_UE;
 }
 
-void unmarshal(struct UART_handle* me, struct UART_Data* uData) {
+static void unmarshal(struct UART_handle* me, struct UART_Data* uData) {
 	//struct UARTData uData;
 
 	if(me->UARTx->CR1 & ~USART_CR1_M) {
@@ -56,36 +64,47 @@ void unmarshal(struct UART_handle* me, struct UART_Data* uData) {
 	//return &uData;
 }
 
-void UART_configure(struct UART_handle* me, USART_TypeDef* location) {
-	me->UARTx = location;
+void UART_configure(USART_TypeDef* UARTx, struct UART_Data* uData) {
+	marshal(UARTx, uData);
 }
 
 
 void UART_initialize(struct UART_handle* me) {
-	struct UART_Data uData;
+	// struct UART_Data uData;
 
-	uData.wordLenth = UART_DATA_BITS_8;
-	uData.buadRate  = 0;
-	uData.stopBits  = UART_2_STOP_BITS;
+	// uData.overSampling = UART_OVERSAMPLING_8;
+	// uData.wordLenth = UART_DATA_BITS_8;
+	// uData.buadRate  = 0;
+	// uData.stopBits  = UART_2_STOP_BITS;
 
-	marshal(me, &uData);
+	// marshal(me, &uData);
 }
 
 //look into what type "char* data" needs to be like an array of uint8_t maybe?
-void UART_write(struct UART_handle* me, char* data, uint8_t length) {
-	me->UARTx->CR1 |= USART_CR1_TE;
+void UART_write(USART_TypeDef* UARTx, char* data, uint8_t length) {
+	UARTx->CR1 |= USART_CR1_TE;
 
 	for(uint8_t i = 0; i < length; ++i) {
 		//Probably put timer to make sure not to infinite loop
-		while(~(me->UARTx->ISR & USART_ISR_TXE)) {}
+		while(~(UARTx->ISR & USART_ISR_TXE)) {}
 
-		me->UARTx->TDR = (uint8_t)data[i];
+		UARTx->TDR = (uint8_t)data[i];
 	}
 
-	while(me->UARTx->ISR & USART_ISR_TC) {}
+	while(UARTx->ISR & USART_ISR_TC) {}
 
-	me->UARTx->CR1 &= ~USART_CR1_TE;
+	UARTx->CR1 &= ~USART_CR1_TE;
 }
+
+void buadGeneration_sampling8(int baud) {
+
+}
+
+void UART_Create(void) {
+	//Allocate
+}
+
+
 
 void UART_tx(struct UART_handle* me) {
 
