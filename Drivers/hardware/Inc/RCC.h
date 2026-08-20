@@ -26,6 +26,10 @@ enum RCC_GPIO_PORT {
     RCC_GPIOF   = 22
 };
 
-
+//Only include hardware specific peripherals?
+enum RCC_PERIPH {
+    RCC_USART1  = 14,
+    RCC_USART2  = 17
+};
 
 #endif /* RCC_H_ */

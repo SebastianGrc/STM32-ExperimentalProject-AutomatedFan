@@ -18,3 +18,7 @@ void RCC_Enable_Clock(uint8_t GPIOp) {
 void RCC_Enable_USART1(void) {
     RCC->APB2ENR |= (1U<<14);
 }
+
+void RCC_Enable_Peripheral(uint8_t periph) {
+    
+}

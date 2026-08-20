@@ -8,23 +8,27 @@
 #ifndef GPIO_H_
 #define GPIO_H_
 
-#include "GPIO.H"
 #include <stm32f030x8.h>
 #include <stdint.h>
 
-// enum GPIO_MODE;
-// enum GPIO_OTYPE;
-// enum GPIO_OSPEED;
-// enum GPIO_PUPD;
+struct GPIO_Config;
 
-//Allocates memory
-struct GPIO_handler* GPIO_Create(void);
+/****GPIO Management Funtions****/
+//Initialized to a known default state  //Probably wont ever use this.
+struct GPIO_handler* GPIO_Create(GPIO_TypeDef* GPIOx, uint8_t pin);
+
+void GPIO_Destroy(struct GPIO_handler* hGPIO);
 
 //Configures the pin
-void GPIO_Init(struct GPIO_handler* hGPIO);
+struct GPIO_handler* GPIO_Config(GPIO_TypeDef* GPIOx, struct GPIO_Config* cGPIO);
 
-//Writes to output
+/****GPIO Status Functions****/
+
+
+
+/****GPIO Control Functions****/
 void GPIO_WriteOutput(GPIO_TypeDef* GPIOx, uint8_t pin, uint8_t value);
+
 
 
 //From what i've read from other peoples code on defining configurations.
@@ -94,6 +98,17 @@ enum GPIO_PUPD {
 	NONE 		= 0x0U,
 	PULL_UP 	= 0x1U,
 	PULL_DOWN 	= 0x2U
+};
+
+enum GPIO_AF {
+	GPIO_AF0 = 0x0U,
+	GPIO_AF1 = 0x1U,
+	GPIO_AF2 = 0x2U,
+	GPIO_AF3 = 0x3U,
+	GPIO_AF4 = 0x4U,
+	GPIO_AF5 = 0x5U,
+	GPIO_AF6 = 0x6U,
+	GPIO_AF7 = 0x7U
 };
 
 #endif /* GPIO_H_ */
