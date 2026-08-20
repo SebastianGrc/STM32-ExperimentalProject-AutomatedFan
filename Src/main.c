@@ -27,11 +27,12 @@
 int main(void)
 {
     //LED PA5
-    struct GPIO_Config  led_config = {5, OUTPUT, PUSH_PULL, LOW_SPEED, NONE, 0};
-    struct GPIO_handler LED ={.GPIOx=GPIOA, .GPIO_Config=&led_config};
+    struct GPIO_Config  led_config = {5, OUTPUT, PUSH_PULL, LOW_SPEED, NONE, GPIO_AF0};
+    //={.GPIOx=GPIOA, .GPIO_Config=&led_config};
 
-
-    GPIO_Init(&LED);
+    struct GPIO_handler* LED = GPIO_Config(GPIOA, &led_config);
+    
+    
     GPIO_WriteOutput(GPIOA, 5, 1);
 
     /* Loop forever */
